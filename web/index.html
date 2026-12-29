@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WahidHost Pro v3.0.3 — Hosting Multi-Proyek</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+:root{--bg:#0b1220;--panel:#111c30;--panel2:#16233c;--text:#e6eefc;--muted:#93a7c4;--border:#24365a;--accent:#0ea5e9;--accent2:#22c55e;--danger:#ef4444;--warn:#f59e0b;--radius:14px}
+html[data-theme=light]{--bg:#f1f5f9;--panel:#ffffff;--panel2:#eef4fb;--text:#0f172a;--muted:#5b6b82;--border:#d7e1ee;--accent:#0284c7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}button{cursor:pointer;font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--panel);border-right:1px solid var(--border);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{font-size:20px;font-weight:800;padding:4px 8px;display:flex;align-items:center;gap:10px}.logo img{width:38px;height:38px;border-radius:9px}.logo span{color:var(--accent)}
+.ver{font-size:12px;color:var(--muted);padding:0 8px 14px}
+.navbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:11px 12px;border-radius:10px}
+.navbtn:hover{background:var(--panel2)}.navbtn.active{background:var(--accent);color:#fff;font-weight:700}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.main{flex:1;padding:22px;max-width:1200px;margin:0 auto;width:100%}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.topbar h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 14px;font-weight:600}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.green{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.small{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.stat .num{font-size:26px;font-weight:800}.stat .lbl{color:var(--muted);font-size:13px;margin-top:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+input,select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+.search{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;padding:3px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);font-weight:700}
+.badge.run{background:#052e16;color:#4ade80;border-color:#166534}
+html[data-theme=light] .badge.run{background:#dcfce7;color:#166534}
+.badge.err{background:#450a0a;color:#fca5a5;border-color:#991b1b}
+.badge.warn{background:#451a03;color:#fcd34d;border-color:#92400e}
+.dot{width:10px;height:10px;border-radius:50%;background:#64748b;flex:none}
+.dot.run{background:var(--accent2);box-shadow:0 0 8px var(--accent2)}.dot.err{background:var(--danger)}.dot.start{background:var(--warn)}
+.meta{color:var(--muted);font-size:13px;line-height:1.5;word-break:break-all}
+.urlrow{display:flex;gap:6px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:7px 9px;font-size:13px}
+.urlrow .u{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urlrow .tag{font-weight:800;color:var(--muted);font-size:11px;min-width:52px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.empty{background:var(--panel);border:1.5px dashed var(--border);border-radius:var(--radius);padding:42px 20px;text-align:center;color:var(--muted)}
+.empty h2{color:var(--text);margin:0 0 8px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.panel h2{margin:0 0 6px;font-size:17px}.panel p{color:var(--muted);line-height:1.55}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:13px;font-weight:700}
+.field small{color:var(--muted)}
+.check{display:flex;gap:9px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:11px 12px}
+.check input{width:18px;height:18px}
+pre.log{background:#020617;color:#a5f3fc;border-radius:12px;padding:14px;height:55vh;overflow:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.modal{position:fixed;inset:0;background:rgba(2,6,23,.7);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:18px;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--border);border-radius:18px;max-width:640px;width:100%;padding:22px;margin:auto}
+.sheet h2{margin:0 0 4px}.steps{display:flex;gap:8px;margin:14px 0}
+.step{flex:1;text-align:center;padding:8px;border-radius:9px;background:var(--panel2);color:var(--muted);font-size:13px;font-weight:700}
+.step.on{background:var(--accent);color:#fff}
+.toastwrap{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:99;max-width:min(92vw,380px)}
+.toast{background:var(--panel);border:1px solid var(--accent);border-left:5px solid var(--accent);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast.err{border-color:var(--danger);border-left-color:var(--danger)}
+.qrimg{width:260px;height:260px;background:#fff;border-radius:12px;padding:10px}
+.diag{background:#450a0a;border:1px solid #991b1b;color:#fecaca;border-radius:10px;padding:11px 12px;font-size:13.5px;line-height:1.55}
+html[data-theme=light] .diag{background:#fef2f2;color:#7f1d1d;border-color:#fecaca}
+.diag b{display:block;margin-bottom:3px}
+pre.logtail{background:#020617;color:#a5f3fc;border-radius:9px;padding:9px 11px;font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;margin:0;max-height:110px;overflow:auto}
+.installinfo{background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:13px;line-height:1.5}
+.hidden{display:none!important}
+.banner{background:linear-gradient(135deg,#075985,#0e7490);color:#fff;border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.banner b{font-size:17px}.banner p{margin:5px 0 0;opacity:.92;line-height:1.5}
+@media(max-width:760px){
+ .layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
+ .logo{font-size:17px}.ver{display:none}.navbtn{width:auto;padding:8px 10px}.sidefoot{margin:0 0 0 auto;flex-direction:row}
+ .main{padding:14px}.grid{grid-template-columns:1fr}
+ .actions .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo"><img src="/icon.png" alt="Ikon WahidHost Pro"><div>Wahid<span>Host</span> Pro</div></div>
+    <div class="ver">v3.0.3 · Hosting multi-proyek<br>Panel hanya di PC ini (127.0.0.1)</div>
+    <button class="navbtn active" data-page="dashboard">▦ Dashboard</button>
+    <button class="navbtn" data-page="projects">▤ Proyek</button>
+    <button class="navbtn" data-page="logs">≡ Log</button>
+    <button class="navbtn" data-page="settings">⚙ Pengaturan</button>
+    <button class="navbtn" data-page="guide">? Panduan</button>
+    <div class="sidefoot">
+      <button class="btn small" id="themeBtn">Mode terang</button>
+      <button class="btn small danger" id="quitBtn">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section id="page-dashboard">
+      <div class="topbar">
+        <div><h1>Dashboard</h1><div class="sub" id="dashSub">Memuat…</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn green" id="startAllBtn">▶ Nyalakan Semua</button>
+          <button class="btn" id="stopAllBtn">■ Matikan Semua</button>
+          <button class="btn primary" onclick="openWizard()">＋ Tambah Proyek</button>
+        </div>
+      </div>
+      <div class="banner" id="legacyBanner" style="display:none">
+        <b>Data WinHost lama ditemukan</b>
+        <p id="legacyText"></p>
+        <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="importLegacy('merge')">Impor &amp; gabungkan</button>
+          <button class="btn" onclick="importLegacy('replace')">Impor &amp; ganti semua</button>
+        </p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="panel" id="gatewayPanel"></div>
+      <h2 style="margin:4px 0 12px">Proyek berjalan</h2>
+      <div id="dashProjects"></div>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="page-projects" class="hidden">
+      <div class="topbar">
+        <div><h1>Proyek</h1><div class="sub">Tambah folder proyek, nyalakan, lalu bagikan URL LAN / publiknya.</div></div>
+        <button class="btn primary" onclick="openWizard()">＋ Tambah Proyek</button>
+      </div>
+      <div class="toolbar">
+        <input class="search" id="search" placeholder="Cari nama, alias, domain, folder…">
+        <select id="filterStatus">
+          <option value="">Semua status</option><option value="running">Berjalan</option>
+          <option value="stopped">Berhenti</option><option value="error">Error</option>
+          <option value="cli">Program CLI</option><option value="done">Selesai</option>
+        </select>
+        <select id="filterKind">
+          <option value="">Semua jenis</option>
+          <option value="static">Statis</option><option value="php">PHP</option><option value="laravel">Laravel</option>
+          <option value="node">Node</option><option value="go">Go</option><option value="django">Django</option>
+          <option value="flask">Flask</option><option value="fastapi">FastAPI</option>
+          <option value="proxy">Proxy</option><option value="cli">Program Terminal (CLI)</option>
+          <option value="script">Script Sekali Jalan</option><option value="custom">Custom</option>
+        </select>
+        <button class="btn" id="viewBtn">Tampilan daftar</button>
+      </div>
+      <div id="projectGrid" class="grid"></div>
+    </section>
+
+    <!-- LOG -->
+    <section id="page-logs" class="hidden">
+      <div class="topbar"><div><h1>Log</h1><div class="sub">Log proyek, gateway, dan tunnel — diperbarui otomatis.</div></div></div>
+      <div class="toolbar">
+        <select id="logSource"></select>
+        <input class="search" id="logSearch" placeholder="Cari di log…">
+        <button class="btn" id="logDownload">Unduh log</button>
+        <button class="btn danger" id="logClear">Bersihkan</button>
+      </div>
+      <pre class="log" id="logBox">Memuat log…</pre>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section id="page-settings" class="hidden">
+      <div class="topbar"><div><h1>Pengaturan</h1><div class="sub">Gateway, tunnel Cloudflare, keamanan, dan backup.</div></div></div>
+
+      <div class="panel">
+        <h2>Gateway &amp; akses LAN</h2>
+        <p>Satu port untuk semua proyek di jaringan lokal. Contoh: <b>http://IP-PC:8000/nama-proyek/</b>. Panel admin tetap hanya bisa dibuka dari PC ini.</p>
+        <div class="form">
+          <div class="field"><label>Port gateway</label><input type="number" id="setGatewayPort" min="1" max="65535"></div>
+          <div class="field"><label>Judul portal</label><input id="setPortalTitle"></div>
+          <div class="field"><label>Tema</label>
+            <select id="setTheme"><option value="auto">Ikuti perangkat</option><option value="dark">Gelap</option><option value="light">Terang</option></select></div>
+        </div>
+        <div class="form" style="margin-top:12px">
+          <label class="check"><input type="checkbox" id="setAutoStart"> Auto-start gateway &amp; proyek saat aplikasi dibuka</label>
+          <label class="check"><input type="checkbox" id="setAutostartLogin"> Jalankan WahidHost Pro otomatis saat login Windows</label>
+        </div>
+        <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn primary" id="saveSettingsBtn">Simpan pengaturan</button>
+          <button class="btn" id="gatewayToggleBtn">Nyalakan/Matikan gateway</button>
+          <button class="btn" id="firewallBtn">Izinkan di Firewall Windows</button>
+        </p>
+        <p><small>Firewall: tombol di atas menambah aturan port gateway lewat netsh. Butuh menjalankan WahidHost Pro sebagai <b>Administrator</b>; bila gagal, izinkan manual di Windows Defender Firewall.</small></p>
+      </div>
+
+      <div class="panel">
+        <h2>URL publik — Cloudflare Tunnel</h2>
+        <p id="cloudflaredInfo">Memeriksa cloudflared…</p>
+        <p><button class="btn" id="downloadCfBtn">Unduh cloudflared resmi</button></p>
+        <div class="form">
+          <div class="field"><label>Mode publik</label>
+            <select id="setTunnelMode">
+              <option value="quick">Quick Tunnel — URL gratis per proyek (berubah tiap nyala)</option>
+              <option value="named">Named Tunnel — domain tetap milik sendiri</option>
+              <option value="off">Mati — LAN saja</option>
+            </select></div>
+          <div class="field"><label>Domain tetap (Named Tunnel)</label><input id="setNamedDomain" placeholder="mis. onebest.my.id"></div>
+        </div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="setMultiTunnel"> Buat URL publik terpisah untuk setiap proyek (multi-tunnel)</label>
+        <p><small>Quick Tunnel gratis dibatasi Cloudflare (praktis beberapa proyek sekaligus). Bila kena rate limit, kurangi proyek menyala atau pakai Named Tunnel. Simpan pengaturan di panel atas setelah mengubah mode.</small></p>
+        <hr style="border-color:var(--border)">
+        <div class="form">
+          <div class="field"><label>Token Named Tunnel</label>
+            <input type="password" id="tokenInput" placeholder="Tempel token dari dashboard Cloudflare (Zero Trust → Tunnels)">
+            <small id="tokenInfo"></small></div>
+        </div>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="saveTokenBtn">Simpan token (terenkripsi)</button>
+          <button class="btn danger" id="deleteTokenBtn">Hapus token</button>
+          <button class="btn green" id="namedStartBtn">Nyalakan Named Tunnel</button>
+          <button class="btn" id="namedStopBtn">Matikan Named Tunnel</button>
+        </p>
+        <p id="namedInfo"><small>Di dashboard Cloudflare, arahkan Public Hostname domain Anda ke <b>http://localhost:8000</b> (port gateway). Token disimpan terenkripsi (DPAPI di Windows) dan tidak pernah ditampilkan kembali.</small></p>
+        <hr style="border-color:var(--border)">
+        <div class="form">
+          <div class="field"><label>Cek DNS domain</label><input id="dnsInput" placeholder="mis. onebest.my.id"></div>
+        </div>
+        <p><button class="btn" id="dnsBtn">Cek DNS</button> <span id="dnsResult"></span></p>
+      </div>
+
+      <div class="panel">
+        <h2>Gerbang kata sandi portal &amp; gateway</h2>
+        <p id="gateInfo">Bila aktif, pengunjung LAN/Named Tunnel harus memasukkan kata sandi dulu (sesi 12 jam). URL Quick Tunnel per proyek tidak melewati gateway, jadi tidak ikut terkunci — jangan bagikan URL itu bila proyeknya rahasia.</p>
+        <div class="form">
+          <div class="field"><label>Kata sandi baru (min. 8 karakter)</label><input type="password" id="gatePassword"></div>
+        </div>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="gateSaveBtn">Aktifkan / ganti kata sandi</button>
+          <button class="btn danger" id="gateDeleteBtn">Matikan gerbang</button>
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>Backup &amp; migrasi</h2>
+        <p>Config dicadangkan otomatis sebelum berubah (maks. 30 snapshot). Menghapus proyek hanya menghapus config — file folder proyek tidak disentuh.</p>
+        <p style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="backupCreateBtn">Buat backup sekarang</button>
+          <button class="btn" onclick="importLegacy('merge')">Impor config WinHost lama (gabung)</button>
+        </p>
+        <div id="backupList"></div>
+      </div>
+    </section>
+
+    <!-- PANDUAN -->
+    <section id="page-guide" class="hidden">
+      <div class="topbar"><div><h1>Panduan singkat</h1><div class="sub">WahidHost Pro v3.0.3 — generasi baru Wahid Hosting Domain.</div></div></div>
+      <div class="panel">
+        <h2>1-2-3 mulai hosting</h2>
+        <p><b>1.</b> Klik <b>＋ Tambah Proyek</b>, isi folder proyek (mis. <code>C:\Koding\website-saya</code>) — jenis &amp; perintah terdeteksi otomatis.<br>
+        <b>2.</b> Klik <b>Simpan &amp; Jalankan</b>. Proyek langsung jalan di port internalnya.<br>
+        <b>3.</b> Bagikan URL di kartu proyek: <b>LAN</b> untuk Wi-Fi yang sama (bisa scan QR), <b>Publik</b> untuk internet lewat Cloudflare.</p>
+        <h2>Jenis proyek yang dikenali</h2>
+        <p>Statis (index.html), PHP native, Laravel, Node/Vite/Next, Go, Django, Flask, FastAPI, Proxy (aplikasi sudah jalan sendiri), dan Custom (perintah bebas, pakai <code>{port}</code>). Perintah start boleh dikosongkan = otomatis. Aplikasi menerima env <code>PORT</code>.</p>
+        <p><b>Proyek Python/Flask:</b> file utama dicari otomatis dari semua file <code>.py</code> (tidak harus <code>app.py</code> — mis. <code>suara_tts.py</code> yang berisi <code>Flask(...)</code>), termasuk di subfolder. Bila ada <code>.venv</code> di proyek, Python dari venv itu yang dipakai. Flask dijalankan lewat flask CLI agar port-nya pasti benar.</p>
+        <h2>Program terminal (CLI) vs website</h2>
+        <p>Program yang menunggu ketikan di terminal (mis. Python <code>input("Masukkan teks: ")</code>, Node <code>readline</code>, PHP <code>fgets(STDIN)</code>, Go <code>fmt.Scan</code>) <b>bukan website</b>: ia tidak membuka port, jadi tidak bisa diberi URL LAN/publik/tunnel. WahidHost Pro mengenalinya sebagai <b>Program Terminal (CLI)</b> sejak folder ditambahkan, memberi peringatan di kartu proyek, dan tidak menjalankannya berulang-ulang. Tombol <b>Jalankan Sekali</b> hanya untuk melihat output-nya di log (stdin tertutup). Script yang jalan lalu selesai sendiri dikenali sebagai <b>Script Sekali Jalan</b> dan berstatus <b>Selesai (exit 0)</b>. Untuk dihosting, buat versi web-nya (mis. halaman form), lalu tambahkan folder versi web itu sebagai proyek baru. Server web sungguhan (Flask/FastAPI/Express/dll.) tetap dihosting normal walau ada <code>input()</code> di fungsi lain.</p>
+        <h2>Kalau proyek gagal jalan</h2>
+        <p>Kartu proyek menampilkan <b>penyebabnya dalam Bahasa Indonesia</b> + baris log terakhir. Penyebab paling umum: modul belum terinstall (klik <b>⬇ Install Dependensi</b> di kartu proyek), Python belum ada di PATH, atau file utama tidak ketemu. Masih bingung? Klik <b>Salin Log</b> lalu tempelkan log-nya ke chat bantuan. URL publik berstatus <i>menunggu proyek jalan</i> selama proyeknya belum sehat — itu normal, bukan error tunnel.</p>
+        <h2>Quick Tunnel vs Named Tunnel</h2>
+        <p><b>Quick:</b> gratis, tanpa akun, URL <code>*.trycloudflare.com</code> terpisah per proyek — tetapi berubah tiap dinyalakan dan jumlahnya dibatasi Cloudflare.<br>
+        <b>Named:</b> domain tetap milik Anda (mis. onebest.my.id) dengan token dari dashboard Cloudflare; semua proyek diakses lewat gateway (domain/alias).</p>
+        <h2>Batas jujur</h2>
+        <p>Runtime PHP/Node/Python/Go tidak dibundel — pasang dulu sesuai proyek. PC harus tetap menyala &amp; online agar URL bisa diakses. Exe belum ditandatangani, jadi SmartScreen mungkin menampilkan peringatan (More info → Run anyway). Panel admin hanya di PC ini; yang terbuka ke LAN/internet hanya gateway proyek.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- WIZARD TAMBAH / EDIT -->
+<div class="modal" id="wizard">
+  <div class="sheet">
+    <h2 id="wizardTitle">Tambah Proyek</h2>
+    <div class="sub">Tiga langkah, selesai. Jenis proyek terdeteksi otomatis dari folder.</div>
+    <div class="steps">
+      <div class="step" id="stepDot1">1 · Folder</div>
+      <div class="step" id="stepDot2">2 · Nama &amp; alamat</div>
+      <div class="step" id="stepDot3">3 · Ringkasan</div>
+    </div>
+
+    <div id="wizardStep1">
+      <div class="field"><label>Folder proyek</label>
+        <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">
+          <input id="wPath" style="flex:1;min-width:220px" placeholder="mis. C:\Koding\website-saya  atau  /home/user/proyek">
+          <button class="btn" id="wBrowse" type="button" onclick="browseProjectFolder()">Pilih Folder…</button>
+        </div>
+        <small>Pilih folder lewat dialog Windows atau tempel path. Deteksi berjalan otomatis setelah dipilih.</small></div>
+      <div id="detectBox" style="margin-top:12px"></div>
+      <div class="form" style="margin-top:12px">
+        <div class="field"><label>Jenis proyek</label>
+          <select id="wKind">
+            <option value="static">Website Statis</option><option value="php">PHP Native</option>
+            <option value="laravel">Laravel</option><option value="node">Node / Vite / Next</option>
+            <option value="go">Go</option><option value="django">Django</option>
+            <option value="flask">Flask</option><option value="fastapi">FastAPI</option>
+            <option value="proxy">Proxy (sudah jalan sendiri)</option><option value="cli">Program Terminal (CLI)</option>
+            <option value="script">Script Sekali Jalan</option><option value="custom">Custom</option>
+          </select></div>
+        <div class="field"><label>Perintah start (kosong = otomatis)</label>
+          <input id="wCommand" placeholder="otomatis dari jenis proyek · pakai {port}">
+          <small id="wCommandHint"></small></div>
+        <div class="field"><label>Port internal (0 = otomatis)</label>
+          <input type="number" id="wPort" value="0" min="0" max="65535">
+          <small>Bila bentrok, dipindah otomatis dan ditampilkan di kartu.</small></div>
+      </div>
+    </div>
+
+    <div id="wizardStep2" class="hidden">
+      <div class="form">
+        <div class="field"><label>Nama proyek</label><input id="wName" placeholder="mis. Website Toko"></div>
+        <div class="field"><label>Alias URL</label><input id="wAlias" placeholder="mis. toko">
+          <small>Diakses lewat http://IP:8000/<b>alias</b>/</small></div>
+        <div class="field"><label>Domain (opsional)</label><input id="wDomain" placeholder="mis. toko.onebest.my.id">
+          <small>Dengan Named Tunnel, jika kosong subdomain otomatis dibuat dari alias proyek.</small></div>
+        <div class="field"><label>URL publik tetap (opsional)</label><input id="wPublicUrl" placeholder="https://…">
+          <small>Isi bila sudah punya hostname tetap di Cloudflare.</small></div>
+      </div>
+      <div class="form" style="margin-top:12px">
+        <label class="check"><input type="checkbox" id="wDefault"> Jadikan proyek Default (dibuka di root gateway)</label>
+        <label class="check"><input type="checkbox" id="wAutoStart" checked> Auto-start saat aplikasi dibuka</label>
+        <label class="check"><input type="checkbox" id="wSPA"> SPA fallback (proyek statis)</label>
+      </div>
+    </div>
+
+    <div id="wizardStep3" class="hidden">
+      <div id="summaryBox" class="panel" style="margin:0"></div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+      <button class="btn" onclick="closeWizard()">Batal</button>
+      <span style="flex:1"></span>
+      <button class="btn hidden" id="wBack" onclick="wizardGo(wStep-1)">← Kembali</button>
+      <button class="btn primary" id="wNext" onclick="wizardGo(wStep+1)">Lanjut →</button>
+      <button class="btn hidden" id="wSave" onclick="saveWizard(false)">Simpan saja</button>
+      <button class="btn green hidden" id="wSaveRun" onclick="saveWizard(true)">▶ Simpan &amp; Jalankan</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR -->
+<div class="modal" id="qrModal">
+  <div class="sheet" style="max-width:380px;text-align:center">
+    <h2 id="qrTitle">QR Code</h2>
+    <p class="sub" id="qrUrl" style="word-break:break-all"></p>
+    <img class="qrimg" id="qrImg" alt="QR Code">
+    <p style="color:var(--muted)">Scan dengan kamera HP untuk membuka.</p>
+    <button class="btn primary" onclick="document.getElementById('qrModal').classList.remove('open')">Tutup</button>
+  </div>
+</div>
+
+<div class="toastwrap" id="toasts"></div>
+
+<script>
+let state=null, viewList=false, wStep=1, editingId=null, settingsLoaded=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg,err){
+  const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=msg;
+  $('toasts').appendChild(t);setTimeout(()=>t.remove(),err?10000:4500);
+}
+async function api(path,opts){
+  const res=await fetch(path,Object.assign({headers:{'Content-Type':'application/json'}},opts||{}));
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||('HTTP '+res.status));
+  return data;
+}
+async function act(fn,okMsg){
+  try{await fn();if(okMsg)toast(okMsg);await refresh();}
+  catch(e){toast(e.message,true);}
+}
+
+// tema
+function applyTheme(t){
+  const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)||!t;
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('themeBtn').textContent=dark?'Mode terang':'Mode gelap';
+  localStorage.setItem('whp-theme',t||'auto');
+}
+$('themeBtn').onclick=()=>{
+  const cur=document.documentElement.dataset.theme;
+  applyTheme(cur==='dark'?'light':'dark');
+};
+applyTheme(localStorage.getItem('whp-theme')||'auto');
+
+// navigasi
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  ['dashboard','projects','logs','settings','guide'].forEach(p=>
+    $('page-'+p).classList.toggle('hidden',p!==b.dataset.page));
+  if(b.dataset.page==='logs')refreshLogs();
+  if(b.dataset.page==='settings')loadBackups();
+});
+
+function statusBadge(rt){
+  const s=rt.status;
+  if(s==='running')return '<span class="badge run">● Berjalan</span>';
+  if(s==='starting')return '<span class="badge warn">◐ Menyiapkan…</span>';
+  if(s==='error')return '<span class="badge err">● Error</span>';
+  if(s==='cli')return '<span class="badge warn">⌨ Program CLI</span>';
+  if(s==='done')return '<span class="badge run">✓ Selesai</span>';
+  return '<span class="badge">○ Berhenti</span>';
+}
+function urlRow(tag,url){
+  if(!url)return '';
+  return `<div class="urlrow"><span class="tag">${tag}</span><span class="u" title="${esc(url)}">${esc(url)}</span>
+    <button class="btn small" onclick="window.open('${esc(url)}','_blank')">Buka</button>
+    <button class="btn small" onclick="copyText('${esc(url)}')">Salin</button>
+    <button class="btn small" onclick="showQR('${tag}','${esc(url)}')">QR</button></div>`;
+}
+function copyText(t){
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('URL disalin: '+t));
+  else toast(t);
+}
+function showQR(tag,url){
+  $('qrTitle').textContent='QR '+tag;$('qrUrl').textContent=url;
+  $('qrImg').src='/api/qr?text='+encodeURIComponent(url);
+  $('qrModal').classList.add('open');
+}
+function projectCard(item){
+  const p=item.project,rt=item.runtime,running=rt.status==='running'||rt.status==='starting';
+  const dot=rt.status==='running'?'run':rt.status==='error'?'err':rt.status==='starting'?'start':'';
+  let tunnel='';
+  if(rt.tunnelStatus==='menunggu')tunnel='<span class="badge warn">URL publik: menunggu proyek jalan</span>';
+  if(rt.tunnelStatus==='menyiapkan')tunnel='<span class="badge warn">URL publik disiapkan…</span>';
+  if(rt.tunnelStatus==='online')tunnel='<span class="badge run">Publik online</span>';
+  if(rt.tunnelStatus==='gagal')tunnel=`<span class="badge err" title="${esc(rt.tunnelError)}">Publik gagal</span>`;
+  const isErr=rt.status==='error';
+  const isCLI=p.kind==='cli',isScript=p.kind==='script',oneShot=isCLI||isScript;
+  const diagText=rt.diagnosis||rt.warning||'';
+  const diagTitle=rt.status==='cli'||isCLI?'Program Terminal (CLI)':rt.status==='done'?'Selesai':isScript?'Script Sekali Jalan':'Kenapa gagal?';
+  const diag=(isErr||rt.status==='cli'||rt.status==='done'||oneShot)&&diagText?`<div class="diag"><b>${diagTitle}</b>${esc(diagText)}</div>`:'';
+  const tail=(isErr||rt.status==='cli'||rt.status==='done')&&rt.logTail&&rt.logTail.length?`<pre class="logtail">${esc(rt.logTail.join('\n'))}</pre>`:'';
+  const installInfo=rt.installStatus?`<div class="installinfo">${rt.installing?'⏳ ':'📦 '}${esc(rt.installStatus)}</div>`:'';
+  const depsBtn=rt.depsInstallable&&!running
+    ?`<button class="btn small ${isErr?'primary':''}" ${rt.installing?'disabled':''} onclick="installDeps('${p.id}')">${rt.installing?'⏳ Menginstall…':'⬇ Install Dependensi'}</button>`:'';
+  return `<div class="card">
+    <h3><span class="dot ${dot}"></span>${esc(p.name)} ${statusBadge(rt)} ${tunnel}
+      ${p.isDefault?'<span class="badge">Default</span>':''}</h3>
+    <div class="meta">${esc(item.kindLabel)}${oneShot?' · bukan website — tanpa URL LAN/publik':' · alias <b>/'+esc(p.alias)+'/</b>'+(p.domain?' · '+esc(p.domain):'')}<br>
+      ${esc(p.rootPath||'(proxy)')}<br>
+      ${rt.detail?esc(rt.detail)+'<br>':''}
+      ${running&&!oneShot?`Port internal <b>${rt.port}</b>${rt.portMoved?' (dipindah, port asal bentrok)':''} · uptime ${esc(rt.uptime)} · health: ${esc(rt.health)}${rt.restarts?' · auto-restart '+rt.restarts+'×':''}`:running?'Sedang dijalankan sekali…':rt.status==='done'?'Selesai dijalankan (exit '+(rt.exitCode??0)+')':rt.status==='cli'?'Tidak dijalankan sebagai server':'Belum berjalan'}
+      ${rt.tunnelError&&rt.tunnelStatus==='gagal'?'<br><span style="color:var(--warn)">'+esc(rt.tunnelError)+'</span>':''}
+    </div>
+    ${diag}${tail}${installInfo}
+    ${running&&!oneShot?urlRow('LAN',item.urls.lan)+urlRow('Publik',item.urls.public)+urlRow('Domain',item.urls.domain):''}
+    <div class="actions">
+      ${running
+        ?`<button class="btn small" onclick="projAct('${p.id}','stop')">■ Stop</button>
+          ${oneShot?'':`<button class="btn small" onclick="projAct('${p.id}','restart')">↻ Restart</button>`}`
+        :isCLI?`<button class="btn small green" onclick="projAct('${p.id}','run-once')">▶ Jalankan Sekali</button>`
+        :isScript?`<button class="btn small green" onclick="projAct('${p.id}','start')">▶ Jalankan Sekali</button>`
+        :`<button class="btn small green" onclick="projAct('${p.id}','start')">▶ Start</button>`}
+      ${depsBtn}
+      <button class="btn small" onclick="openWizard('${p.id}')">Edit</button>
+      <button class="btn small" onclick="projAct('${p.id}','duplicate')">Duplikat</button>
+      <button class="btn small ${isErr?'primary':''}" onclick="showLogs('${p.id}')">${isErr?'Lihat Log':'Log'}</button>
+      ${(isErr||rt.status==='cli'||rt.status==='done')?`<button class="btn small" onclick="copyLog('${p.id}')">Salin Log</button>`:''}
+      <button class="btn small danger" onclick="deleteProject('${p.id}','${esc(p.name)}')">Hapus</button>
+    </div></div>`;
+}
+async function installDeps(id){
+  await act(()=>api(`/api/projects/${id}/install-deps`,{method:'POST',body:'{}'}),
+    'Install dependensi berjalan — pantau di log proyek');
+  showLogs(id);
+}
+async function copyLog(id){
+  try{
+    const d=await api('/api/logs?project='+encodeURIComponent(id));
+    const text=(d.lines||[]).join('\n')||'(log kosong)';
+    if(navigator.clipboard){await navigator.clipboard.writeText(text);toast('Log disalin — tempelkan ke chat untuk dibantu');}
+    else toast('Clipboard tidak tersedia di browser ini',true);
+  }catch(e){toast(e.message,true);}
+}
+function emptyState(msg){
+  return `<div class="empty"><h2>Belum ada proyek</h2><p>${msg}</p>
+    <p><button class="btn primary" onclick="openWizard()">＋ Tambah Proyek Pertama</button></p></div>`;
+}
+function render(){
+  if(!state)return;
+  const gw=state.gateway,st=state.stats;
+  $('dashSub').textContent=`${state.app} v${state.version} · aplikasi jalan ${state.uptime} · RAM aplikasi ±${state.ramMB} MB`;
+  $('stats').innerHTML=`
+    <div class="stat"><div class="num">${st.running}/${st.total}</div><div class="lbl">Proyek berjalan</div></div>
+    <div class="stat"><div class="num">${gw.running?'Aktif':'Mati'}</div><div class="lbl">Gateway port ${gw.port}</div></div>
+    <div class="stat"><div class="num">${st.publicActive}</div><div class="lbl">URL publik aktif</div></div>
+    <div class="stat"><div class="num">${esc(state.uptime)}</div><div class="lbl">Uptime aplikasi</div></div>
+    <div class="stat"><div class="num">±${state.ramMB} MB</div><div class="lbl">RAM aplikasi</div></div>`;
+  $('gatewayPanel').innerHTML=`<h2>Alamat gateway (LAN)</h2>
+    <p>Perangkat di Wi-Fi yang sama membuka <b>${esc(gw.lanUrl)}</b> untuk portal, atau <b>${esc(gw.lanUrl)}/nama-proyek/</b> per proyek. Panel admin ini tidak terbuka ke LAN.</p>
+    ${urlRow('Portal',gw.lanUrl+'/?portal=1')}`;
+  const running=state.projects.filter(x=>x.runtime.status==='running');
+  $('dashProjects').innerHTML=state.projects.length===0
+    ?emptyState('Tambahkan folder website/aplikasi Anda, WahidHost Pro yang mengurus port, gateway, dan URL publiknya.')
+    :(running.length?`<div class="grid">${running.map(projectCard).join('')}</div>`
+      :'<div class="empty"><h2>Semua proyek berhenti</h2><p>Klik <b>Nyalakan Semua</b> di atas, atau buka menu Proyek.</p></div>');
+  // daftar proyek + filter
+  const q=$('search').value.toLowerCase(),fs=$('filterStatus').value,fk=$('filterKind').value;
+  const filtered=state.projects.filter(x=>{
+    const p=x.project;
+    if(fs&&x.runtime.status!==fs)return false;
+    if(fk&&p.kind!==fk)return false;
+    if(q&&!(p.name+' '+p.alias+' '+(p.domain||'')+' '+(p.rootPath||'')).toLowerCase().includes(q))return false;
+    return true;
+  });
+  $('projectGrid').className='grid'+(viewList?' list':'');
+  $('projectGrid').innerHTML=state.projects.length===0
+    ?emptyState('Contoh: folder Laravel, website statis, aplikasi Node, Go, Django, Flask, atau FastAPI.')
+    :(filtered.length?filtered.map(projectCard).join(''):'<div class="empty"><h2>Tidak ada yang cocok</h2><p>Ubah kata pencarian atau filter.</p></div>');
+  // banner legacy
+  if(state.legacy.exists&&state.legacy.count>0&&state.projects.length===0){
+    $('legacyBanner').style.display='';
+    $('legacyText').textContent=`Ditemukan ${state.legacy.count} proyek di config WinHost lama (${state.legacy.path}). Impor sekarang? Config baru tidak ditimpa tanpa pilihan Anda, dan token lama tidak ikut diimpor.`;
+  }else{$('legacyBanner').style.display='none';}
+  // log source
+  const sel=$('logSource'),cur=sel.value;
+  sel.innerHTML='<option value="gateway">Gateway &amp; Tunnel</option>'+
+    state.projects.map(x=>`<option value="${x.project.id}">Proyek: ${esc(x.project.name)}</option>`).join('');
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+  if(!settingsLoaded)loadSettings();
+  // info pengaturan yang berubah
+  $('cloudflaredInfo').innerHTML=state.cloudflared.found
+    ?`cloudflared terdeteksi: <code>${esc(state.cloudflared.path)}</code>`
+    :'cloudflared <b>belum ada</b> — URL publik belum bisa dibuat. Unduh resmi sekali klik di bawah (tersimpan di folder data aplikasi).';
+  $('tokenInfo').textContent=state.settings.tokenSet
+    ?'Token tersimpan terenkripsi ('+state.settings.tokenHint+'). Isi ulang hanya bila ingin mengganti.'
+    :'Belum ada token tersimpan.';
+  $('namedInfo').innerHTML=`Status Named Tunnel: <b>${esc(state.namedTunnel.status)}</b>${state.namedTunnel.error?' — '+esc(state.namedTunnel.error):''}<br>
+    <small>Named Tunnel mengarah ke gateway <b>http://localhost:${gw.port}</b>. Proyek baru tanpa domain otomatis mendapat subdomain dari alias di bawah domain tetap. Token disimpan terenkripsi (DPAPI di Windows).</small>`;
+  $('gateInfo').dataset.set=state.settings.portalPasswordSet?'1':'';
+}
+function loadSettings(){
+  const s=state.settings;settingsLoaded=true;
+  $('setGatewayPort').value=s.gatewayPort;$('setPortalTitle').value=s.portalTitle;
+  $('setTheme').value=s.theme||'auto';$('setAutoStart').checked=s.autoStart;
+  $('setMultiTunnel').checked=s.multiTunnel;$('setTunnelMode').value=s.tunnelMode;
+  $('setNamedDomain').value=s.namedDomain||'';
+  $('setAutostartLogin').checked=state.autostartLogin;
+  if(s.theme)applyTheme(s.theme);
+}
+async function refresh(){
+  try{state=await api('/api/status');render();}
+  catch(e){/* server mungkin sedang restart */}
+}
+setInterval(refresh,2500);refresh();
+
+$('search').oninput=render;$('filterStatus').onchange=render;$('filterKind').onchange=render;
+$('viewBtn').onclick=()=>{viewList=!viewList;$('viewBtn').textContent=viewList?'Tampilan kartu':'Tampilan daftar';render();};
+$('startAllBtn').onclick=()=>act(()=>api('/api/projects/start-all',{method:'POST',body:'{}'}),'Menyalakan semua proyek…');
+$('stopAllBtn').onclick=()=>act(()=>api('/api/projects/stop-all',{method:'POST',body:'{}'}),'Semua proyek dimatikan');
+$('quitBtn').onclick=async()=>{
+  if(!confirm('Keluar dari WahidHost Pro? Semua proyek, gateway, dan tunnel ikut mati.'))return;
+  try{await api('/api/quit',{method:'POST',body:'{}'});}catch(e){}
+  document.body.innerHTML='<div style="padding:40px;text-align:center"><h1>WahidHost Pro sudah keluar</h1><p>Jalankan lagi file WahidHost-Pro.exe untuk membuka panel.</p></div>';
+};
+async function projAct(id,action){
+  await act(()=>api(`/api/projects/${id}/${action}`,{method:'POST',body:'{}'}),
+    action==='start'?'Proyek dinyalakan':action==='run-once'?'Dijalankan sekali — output-nya di log':action==='stop'?'Proyek dimatikan':action==='restart'?'Proyek di-restart':'Proyek diduplikat');
+}
+async function deleteProject(id,name){
+  if(!confirm(`Hapus proyek "${name}"?\n\nHanya config yang dihapus — file di folder proyek TIDAK disentuh.`))return;
+  await act(()=>api('/api/projects/'+id,{method:'DELETE'}),'Proyek dihapus (file folder aman)');
+}
+function showLogs(id){
+  document.querySelector('[data-page=logs]').click();
+  $('logSource').value=id;refreshLogs();
+}
+async function importLegacy(mode){
+  if(mode==='replace'&&!confirm('Impor dan GANTI semua proyek saat ini dengan data WinHost lama?'))return;
+  await act(async()=>{
+    const r=await api('/api/legacy/import',{method:'POST',body:JSON.stringify({mode})});
+    toast(`Berhasil mengimpor ${r.imported} proyek. ${r.note}`);
+  });
+}
+
+// ---------- wizard ----------
+function openWizard(id){
+  editingId=id||null;wStep=1;
+  $('wizardTitle').textContent=id?'Edit Proyek':'Tambah Proyek';
+  const item=id&&state?state.projects.find(x=>x.project.id===id):null;
+  const p=item?item.project:{};
+  $('wPath').value=p.rootPath||'';$('wKind').value=p.kind||'static';
+  $('wCommand').value=p.command||'';$('wPort').value=p.internalPort||0;
+  $('wName').value=p.name||'';$('wAlias').value=p.alias||'';
+  $('wDomain').value=p.domain||'';$('wPublicUrl').value=p.publicUrl||'';
+  $('wDefault').checked=!!p.isDefault;$('wAutoStart').checked=id?!!p.autoStart:true;
+  $('wSPA').checked=!!p.spa;
+  $('detectBox').innerHTML='';
+  if(p.rootPath)detectNow();
+  wizardGo(1);
+  $('wizard').classList.add('open');
+  setTimeout(()=>$('wPath').focus(),50);
+}
+function closeWizard(){$('wizard').classList.remove('open');}
+function wizardGo(n){
+  if(n>wStep&&wStep===1&&$('wKind').value!=='proxy'&&!$('wPath').value.trim()){
+    toast('Isi folder proyek dulu (atau pilih jenis Proxy)',true);return;
+  }
+  if(n>wStep&&wStep===2&&!$('wName').value.trim()){
+    toast('Nama proyek wajib diisi',true);return;
+  }
+  wStep=Math.max(1,Math.min(3,n));
+  [1,2,3].forEach(i=>{
+    $('wizardStep'+i).classList.toggle('hidden',i!==wStep);
+    $('stepDot'+i).classList.toggle('on',i===wStep);
+  });
+  $('wBack').classList.toggle('hidden',wStep===1);
+  $('wNext').classList.toggle('hidden',wStep===3);
+  $('wSave').classList.toggle('hidden',wStep!==3);
+  $('wSaveRun').classList.toggle('hidden',wStep!==3);
+  if(wStep===3){
+    const gw=state?state.gateway:{lanUrl:'http://IP:8000'};
+    $('summaryBox').innerHTML=`<h2>${esc($('wName').value)}</h2>
+      <p>Jenis: <b>${esc($('wKind').selectedOptions[0].text)}</b> · Alias: <b>/${esc($('wAlias').value||'(otomatis)')}/</b>
+      ${$('wDomain').value?'· Domain: <b>'+esc($('wDomain').value)+'</b>':''}<br>
+      Folder: ${esc($('wPath').value||'(proxy)')}<br>
+      Perintah: <code>${esc($('wCommand').value||'(otomatis)')}</code> · Port internal: ${esc($('wPort').value)==='0'?'otomatis':esc($('wPort').value)}<br>
+      ${($('wKind').value==='cli'||$('wKind').value==='script')?'<b>Bukan website — tidak ada URL LAN/publik.</b> Tombol Jalankan Sekali hanya untuk melihat output di log.':'URL LAN nanti: <b>'+esc(gw.lanUrl)+'/'+esc($('wAlias').value||'alias')+'/</b>'}
+      ${$('wDefault').checked?'<br>★ Proyek Default (root gateway)':''}
+      ${$('wAutoStart').checked?'<br>Auto-start saat aplikasi dibuka':''}</p>`;
+  }
+}
+let detectTimer=null;
+async function browseProjectFolder(){
+  const btn=$('wBrowse');
+  btn.disabled=true;
+  try{
+    const result=await api('/api/browse-folder',{method:'POST',body:'{}'});
+    if(result.path){
+      $('wPath').value=result.path;
+      $('wPath').dispatchEvent(new Event('input',{bubbles:true}));
+    }
+  }catch(e){toast(e.message,true);}
+  finally{btn.disabled=false;}
+}
+$('wPath').addEventListener('input',()=>{clearTimeout(detectTimer);detectTimer=setTimeout(detectNow,450);});
+async function detectNow(){
+  const path=$('wPath').value.trim();
+  if(!path){$('detectBox').innerHTML='';return;}
+  try{
+    const d=await api('/api/detect',{method:'POST',body:JSON.stringify({path})});
+    $('wKind').value=d.kind;
+    $('wCommandHint').textContent=d.command?('Otomatis: '+d.command):'';
+    if(!$('wName').value)$('wName').value=d.name||'';
+    if(!$('wAlias').value)$('wAlias').value=d.alias||'';
+    if(d.port>0&&$('wPort').value==='0')$('wPort').value=d.port;
+    $('wSPA').checked=!!d.spa;
+    if(d.kind==='cli'||d.kind==='script'){$('wAutoStart').checked=false;$('wDefault').checked=false;}
+    $('detectBox').innerHTML=`<div class="panel" style="margin:0;padding:13px">
+      <b>Terdeteksi: ${esc(d.label)}</b>${d.evidence&&d.evidence.length?' <span class="badge">'+esc(d.evidence.join(', '))+'</span>':''}
+      ${d.warning?'<p style="margin:6px 0 0"><b>⚠ '+esc(d.warning)+'</b></p>':''}
+      <p style="margin:6px 0 0">${esc(d.note||'')}</p>
+      ${d.entry?'<p style="margin:6px 0 0">File utama: <code>'+esc(d.entry)+'</code>'+(d.python?' · Python: <code>'+esc(d.python)+'</code>':'')+'</p>':''}
+      ${d.pyFiles&&d.pyFiles.length>1?'<p style="margin:6px 0 0"><small>File .py ditemukan: '+esc(d.pyFiles.join(', '))+'</small></p>':''}
+      </div>`;
+  }catch(e){toast(e.message,true);}
+}
+async function saveWizard(run){
+  const body={
+    name:$('wName').value.trim(),rootPath:$('wPath').value.trim(),kind:$('wKind').value,
+    command:$('wCommand').value.trim(),internalPort:parseInt($('wPort').value||'0',10),
+    alias:$('wAlias').value.trim(),domain:$('wDomain').value.trim(),
+    publicUrl:$('wPublicUrl').value.trim(),isDefault:$('wDefault').checked,
+    autoStart:$('wAutoStart').checked,spa:$('wSPA').checked
+  };
+  let saveNote='';
+  try{
+    let id=editingId;
+    if(id){const r=await api('/api/projects/'+id,{method:'PUT',body:JSON.stringify(body)});saveNote=r.note||'';}
+    else{const r=await api('/api/projects',{method:'POST',body:JSON.stringify(body)});id=r.project.id;saveNote=r.note||'';}
+    closeWizard();
+    if(run&&body.kind==='cli'){toast('Proyek CLI tersimpan — ini program terminal, bukan website, jadi tidak dijalankan sebagai server. Pakai Jalankan Sekali untuk melihat output-nya.',true);}
+    else if(run){await api(`/api/projects/${id}/start`,{method:'POST',body:'{}'});toast(body.kind==='script'?'Script dijalankan sekali — output-nya di log':'Proyek tersimpan & dinyalakan ▶');}
+    else toast('Proyek tersimpan');
+    if(saveNote)toast(saveNote,true);
+    await refresh();
+  }catch(e){toast(e.message,true);}
+}
+
+// ---------- log ----------
+async function refreshLogs(){
+  const src=$('logSource').value||'gateway';
+  const q=encodeURIComponent($('logSearch').value||'');
+  try{
+    const d=await api(`/api/logs?project=${encodeURIComponent(src)}&q=${q}`);
+    const box=$('logBox');
+    const atBottom=box.scrollTop+box.clientHeight>=box.scrollHeight-40;
+    box.textContent=d.lines.length?d.lines.join('\n'):'(log masih kosong)';
+    if(atBottom)box.scrollTop=box.scrollHeight;
+  }catch(e){}
+}
+setInterval(()=>{if(!$('page-logs').classList.contains('hidden'))refreshLogs();},1800);
+$('logSource').onchange=refreshLogs;$('logSearch').oninput=refreshLogs;
+$('logClear').onclick=()=>act(async()=>{
+  await api('/api/logs?project='+encodeURIComponent($('logSource').value),{method:'DELETE'});refreshLogs();
+},'Log dibersihkan');
+$('logDownload').onclick=()=>{
+  window.open('/api/logs?download=1&project='+encodeURIComponent($('logSource').value),'_blank');
+};
+
+// ---------- pengaturan ----------
+$('saveSettingsBtn').onclick=()=>act(async()=>{
+  await api('/api/settings',{method:'POST',body:JSON.stringify({
+    gatewayPort:parseInt($('setGatewayPort').value,10),portalTitle:$('setPortalTitle').value,
+    theme:$('setTheme').value,autoStart:$('setAutoStart').checked,
+    multiTunnel:$('setMultiTunnel').checked,tunnelMode:$('setTunnelMode').value,
+    namedDomain:$('setNamedDomain').value})});
+  await api('/api/autostart',{method:'POST',body:JSON.stringify({enabled:$('setAutostartLogin').checked})});
+  applyTheme($('setTheme').value);settingsLoaded=false;
+},'Pengaturan disimpan');
+$('gatewayToggleBtn').onclick=()=>act(async()=>{
+  const running=state&&state.gateway.running;
+  await api(running?'/api/gateway/stop':'/api/gateway/start',{method:'POST',body:'{}'});
+},'Gateway diubah');
+$('firewallBtn').onclick=()=>act(()=>api('/api/firewall',{method:'POST',body:'{}'}),
+  'Aturan firewall ditambahkan — HP di Wi-Fi yang sama sekarang bisa membuka URL LAN');
+$('downloadCfBtn').onclick=async()=>{
+  $('downloadCfBtn').disabled=true;$('downloadCfBtn').textContent='Mengunduh cloudflared…';
+  try{await api('/api/cloudflared/download',{method:'POST',body:'{}'});toast('cloudflared berhasil diunduh');await refresh();}
+  catch(e){toast(e.message,true);}
+  $('downloadCfBtn').disabled=false;$('downloadCfBtn').textContent='Unduh cloudflared resmi';
+};
+$('saveTokenBtn').onclick=()=>act(async()=>{
+  await api('/api/settings/token',{method:'POST',body:JSON.stringify({token:$('tokenInput').value})});
+  $('tokenInput').value='';
+},'Token tersimpan terenkripsi');
+$('deleteTokenBtn').onclick=()=>act(()=>api('/api/settings/token',{method:'DELETE'}),'Token dihapus');
+$('namedStartBtn').onclick=()=>act(()=>api('/api/tunnel/named/start',{method:'POST',body:'{}'}),'Named Tunnel dinyalakan…');
+$('namedStopBtn').onclick=()=>act(()=>api('/api/tunnel/named/stop',{method:'POST',body:'{}'}),'Named Tunnel dimatikan');
+$('dnsBtn').onclick=async()=>{
+  const d=$('dnsInput').value.trim();if(!d)return;
+  $('dnsResult').textContent='Mengecek…';
+  try{
+    const r=await api('/api/dns-check?domain='+encodeURIComponent(d));
+    $('dnsResult').textContent=r.ok
+      ?`✓ ${r.domain} → ${(r.ips||[]).join(', ')}${r.cname?' (CNAME '+r.cname+')':''}`
+      :('✗ '+(r.error||'DNS belum ditemukan'));
+  }catch(e){$('dnsResult').textContent=e.message;}
+};
+$('gateSaveBtn').onclick=()=>act(async()=>{
+  await api('/api/settings/portal-password',{method:'POST',body:JSON.stringify({password:$('gatePassword').value})});
+  $('gatePassword').value='';
+},'Gerbang kata sandi aktif');
+$('gateDeleteBtn').onclick=()=>act(()=>api('/api/settings/portal-password',{method:'DELETE'}),'Gerbang kata sandi dimatikan');
+$('backupCreateBtn').onclick=()=>act(async()=>{
+  await api('/api/backup?action=create',{method:'POST',body:'{}'});loadBackups();
+},'Backup dibuat');
+async function loadBackups(){
+  try{
+    const d=await api('/api/backup');
+    $('backupList').innerHTML=d.backups.length
+      ?d.backups.slice(0,10).map(b=>`<div class="urlrow" style="margin-bottom:7px">
+          <span class="u">${esc(b.name)} · ${esc(b.time)} · ${Math.round(b.size/1024)} KB</span>
+          <button class="btn small" onclick="restoreBackup('${esc(b.name)}')">Pulihkan</button></div>`).join('')
+      :'<p><small>Belum ada backup.</small></p>';
+  }catch(e){}
+}
+async function restoreBackup(name){
+  if(!confirm('Pulihkan config dari backup '+name+'? Config saat ini ikut dicadangkan dulu.'))return;
+  await act(async()=>{
+    await api('/api/backup?action=restore',{method:'POST',body:JSON.stringify({name})});
+    settingsLoaded=false;loadBackups();
+  },'Config dipulihkan dari backup');
+}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{
+  if(e.target===m)m.classList.remove('open');
+}));
+</script>
+</body>
+</html>

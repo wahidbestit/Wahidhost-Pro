@@ -1,0 +1,8 @@
+# Payload installer diisi oleh build.sh (di source hanya placeholder)
+# File .syso dan assets/icon* hasil cmd/makeicon sengaja ikut disimpan
+# agar build tetap bisa jalan tanpa regenerasi (SKIP_ICON=1).
+*.log
+.wahidhost-pro-data/
+.go-cache/
+.go-tmp/
+.go-path/
